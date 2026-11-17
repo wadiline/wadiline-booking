@@ -1,0 +1,1 @@
+CREATE TABLE care_cases (id INTEGER PRIMARY KEY, reason TEXT NOT NULL CHECK (length(reason) BETWEEN 1 AND 200), booking_ref TEXT REFERENCES bookings(ref) ON DELETE CASCADE, payment_id INTEGER REFERENCES payments(id) ON DELETE CASCADE, opened_at TEXT NOT NULL, closed_at TEXT, CHECK (booking_ref IS NOT NULL OR payment_id IS NOT NULL));
